@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budget Dashboard</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div id="header">
+        <span id="header-title">
+            <p>Finance Tracker Dashboard</p>
+        </span>
+    </div>
+
+    <div id="body">
+        <div id="greeting">
+            <p>Hi!</p>
+        </div>
+        <div class="flex-container">
+            <div id="statistic-view" class="flex-child">
+                <div id="date-selector-container">
+                    <button id="week-selector" class="date-selector">Week</button>
+                    <button id="month-selector" class="date-selector">Month</button>
+                    <button id="year-selector" class="date-selector">Year</button>
+                    <button id="custom-selector" class="date-selector">Custom</button>
+                </div>
+                <div id="numeric-statistic-container">
+                    <span id="income-label">
+                        <p>Income: 1000</p>
+                    </span>
+                    <span id="outgoings-label">
+                        <p>Outgoings: 1000</p>
+                    </span>
+                    <span id="net-label">
+                        <p>Net: 1000</p>
+                    </span>
+                    <br>
+                    <span id="balance-label">
+                        <p>Balance: 10000</p>
+                    </span>
+                </div>
+                <div id="graph-container">
+                    <!-- Add Charts Here -->
+                </div>
+            </div>
+            <div id="transaction-view" class="flex-child"></div>
+        </div>
+    </div>
+
+    <div id="footer"></div>
+</body>
+</html>

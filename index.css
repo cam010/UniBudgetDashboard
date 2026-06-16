@@ -1,0 +1,237 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap');
+ 
+/* ─── Reset ────────────────────────────────────── */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+ 
+/* ─── Tokens ───────────────────────────────────── */
+:root {
+    --bg-page:       #0D0F1A;
+    --bg-surface:    #131627;
+    --bg-card:       #1A1D2E;
+ 
+    --green:  #00C896;
+    --red:    #FF5266;
+    --blue:   #5B8AF5;
+    --amber:  #F0A843;
+ 
+    --text:   #E8ECF4;
+    --muted:  #6B7191;
+    --border: rgba(255, 255, 255, 0.07);
+    --border-hover: rgba(255, 255, 255, 0.13);
+ 
+    --font-ui:   'Inter', system-ui, sans-serif;
+    --font-mono: 'DM Mono', 'Courier New', monospace;
+ 
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+}
+ 
+/* ─── Base ─────────────────────────────────────── */
+body {
+    font-family: var(--font-ui);
+    background: var(--bg-page);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 14px;
+    line-height: 1.5;
+}
+ 
+p {
+    margin: 0;
+}
+ 
+/* ─── Header ───────────────────────────────────── */
+#header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    height: 56px;
+    display: flex;
+    align-items: center;
+}
+ 
+#header-title p {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--text);
+}
+ 
+/* ─── Body ─────────────────────────────────────── */
+#body {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+ 
+/* ─── Greeting ─────────────────────────────────── */
+#greeting {
+    margin-bottom: 1.75rem;
+}
+ 
+#greeting p {
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    color: var(--text);
+}
+ 
+/* ─── Two-column layout ────────────────────────── */
+.flex-container {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+}
+ 
+#statistic-view {
+    flex: 5;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    min-width: 0;
+}
+ 
+#transaction-view {
+    flex: 3;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    min-height: 520px;
+    padding: 1.25rem;
+}
+ 
+/* ─── Date selector bar ────────────────────────── */
+#date-selector-container {
+    display: flex;
+    gap: 4px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 5px;
+    width: fit-content;
+}
+ 
+.date-selector {
+    font-family: var(--font-ui);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 6px 18px;
+    cursor: pointer;
+    transition: color 0.15s ease, background 0.15s ease;
+}
+ 
+.date-selector:hover {
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.05);
+}
+ 
+/* Add .active via JS to highlight selected period */
+.date-selector.active {
+    color: var(--text);
+    background: var(--bg-card);
+}
+ 
+/* ─── Stat cards ───────────────────────────────── */
+/*
+    Tip: for full styling power, split each <p> into:
+    <p><span class="stat-label">Income</span><span class="stat-value">£2,400</span></p>
+    The rules below still work with the current markup.
+*/
+#numeric-statistic-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.75rem;
+}
+ 
+#numeric-statistic-container span {
+    display: block;
+    background: var(--bg-card);
+    border-top: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    border-left: 3px solid;             /* color set per card below */
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    padding: 1rem 1.25rem;
+    transition: border-color 0.2s ease;
+}
+ 
+#income-label    { border-left-color: var(--green); }
+#outgoings-label { border-left-color: var(--red);   }
+#net-label       { border-left-color: var(--blue);  }
+#balance-label   { border-left-color: var(--amber); }
+ 
+#numeric-statistic-container span p {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+}
+ 
+/* Stat values — add a <strong> or .stat-value inside each <p> for the number */
+#numeric-statistic-container span strong,
+#numeric-statistic-container span .stat-value {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--text);
+    letter-spacing: -0.01em;
+    margin-top: 4px;
+}
+ 
+/* ─── Graph area ───────────────────────────────── */
+#graph-container {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    font-size: 13px;
+}
+ 
+/* ─── Footer ───────────────────────────────────── */
+#footer {
+    height: 2.5rem;
+}
+ 
+/* ─── Responsive ───────────────────────────────── */
+@media (max-width: 960px) {
+    .flex-container {
+        flex-direction: column;
+    }
+ 
+    #transaction-view {
+        width: 100%;
+        min-height: 300px;
+    }
+}
+ 
+@media (max-width: 600px) {
+    #body {
+        padding: 1.25rem 1rem;
+    }
+ 
+    #numeric-statistic-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+ 
+    #greeting p {
+        font-size: 20px;
+    }
+}
