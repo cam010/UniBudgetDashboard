@@ -1,0 +1,158 @@
+/* ─── Page layout ──────────────────────────────── */
+#body {
+    max-width: 900px;
+}
+
+#page-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.75rem;
+}
+
+#page-heading h1 {
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    color: var(--text);
+}
+
+/* ─── Import button ────────────────────────────── */
+#import-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-ui);
+    font-size: 13px;
+    font-weight: 500;
+    color: #0D0F1A;
+    background: var(--green);
+    border: none;
+    border-radius: var(--radius-md);
+    padding: 9px 18px;
+    cursor: pointer;
+    transition: opacity 0.15s ease, transform 0.1s ease;
+}
+
+#import-btn:hover  { opacity: 0.88; }
+#import-btn:active { transform: scale(0.97); }
+
+#import-btn svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+}
+
+/* ─── Table card ───────────────────────────────── */
+#csv-table-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+
+#csv-table-card table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+/* Header row */
+#csv-table-card thead th {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    text-align: left;
+    padding: 12px 20px;
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border);
+}
+
+/* Body rows */
+#csv-table-card tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background 0.1s ease;
+}
+
+#csv-table-card tbody tr:last-child {
+    border-bottom: none;
+}
+
+#csv-table-card tbody tr:hover {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+#csv-table-card tbody td {
+    padding: 14px 20px;
+    color: var(--text);
+    vertical-align: middle;
+}
+
+/* Filename column — mono */
+td.col-filename {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text);
+}
+
+/* Date and row-count columns — muted */
+td.col-date,
+td.col-transactions {
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+/* ─── Status badges ────────────────────────────── */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 99px;
+}
+
+.badge-loading {
+    background: rgba(91, 138, 245, 0.12);
+    color: var(--blue);
+}
+
+.badge-done {
+    background: rgba(0, 200, 150, 0.12);
+    color: var(--green);
+}
+
+.badge-error {
+    background: rgba(255, 82, 102, 0.12);
+    color: var(--red);
+}
+
+/* Pulsing dot for loading state */
+.badge-loading::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--blue);
+    opacity: 0.5;
+    animation: pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.3; }
+    50%       { opacity: 1;   }
+}
+
+/* ─── Empty state (hidden while rows exist) ─────── */
+#empty-state {
+    display: none;
+    padding: 3rem 1.5rem;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}

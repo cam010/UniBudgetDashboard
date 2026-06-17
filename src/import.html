@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Import CSV — Finance Tracker</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="import.css">
+    <script src="import.js" defer></script>
+</head>
+
+<body>
+
+    <div id="header">
+        <span id="header-title">
+            <p>Finance Tracker Dashboard</p>
+        </span>
+    </div>
+
+    <div id="body">
+        <div id="page-heading">
+            <h1>Imported files</h1>
+            <button id="import-btn">
+                <!-- Upload arrow icon -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="17 8 12 3 7 8" />
+                    <line x1="12" y1="3" x2="12" y2="15" />
+                </svg>
+                Import CSV
+            </button>
+            <input type="file" id="file-input" accept=".csv" style="display: none;">
+        </div>
+
+        <div id="csv-table-card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Filename</th>
+                        <th>Imported</th>
+                        <th>Transactions</th>
+                        <!-- <th>Status</th> -->
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Dummy loading row -->
+                    <tr>
+                        <td class="col-filename">TEMPLATE</td>
+                        <td class="col-date">DD MMM YYYY, HH:MM</td>
+                        <td class="col-transactions">VALUE</td>
+                        <!-- <td><span class="badge badge-loading">SAMPLE</span></td> -->
+                    </tr>
+                    <tr>
+                        <td class="col-filename">TEMPLATE</td>
+                        <td class="col-date">DD MMM YYYY, HH:MM</td>
+                        <td class="col-transactions">VALUE</td>
+                        <!-- <td><span class="badge badge-loading">SAMPLE</span></td> -->
+                    </tr>
+                </tbody>
+            </table>
+
+            <div id="empty-state">
+                <p>No files imported yet.</p>
+                <p>Use the button above to import a CSV.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="footer"></div>
+
+</body>
+
+</html>
